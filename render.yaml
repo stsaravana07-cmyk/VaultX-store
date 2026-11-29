@@ -2,12 +2,14 @@ services:
   - type: web
     name: vaultx-api
     runtime: python
-    plan: free
-    rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate && gunicorn superhero_backend.wsgi:application --bind 0.0.0.0:$PORT
-    healthCheckPath: /health/
+    plan: free
+    rootDir: backend
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+    healthCheckPath: /health/
       - key: DEBUG
         value: "False"
       - key: SECRET_KEY
