@@ -14,7 +14,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ALLOWED_HOSTS
-        value: vaultx-api.onrender.com
+        value: vaultx-api-va8d.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: CORS_ALLOWED_ORIGINS
