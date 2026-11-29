@@ -9,7 +9,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-    healthCheckPath: /health/
       - key: DEBUG
         value: "False"
       - key: SECRET_KEY
@@ -26,6 +25,7 @@ services:
         value: "True"
       - key: EMAIL_BACKEND
         value: django.core.mail.backends.console.EmailBackend
+    healthCheckPath: /health/
   - type: web
     name: vaultx-store
     runtime: static
