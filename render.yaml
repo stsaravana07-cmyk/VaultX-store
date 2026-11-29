@@ -27,7 +27,6 @@ services:
   - type: web
     name: vaultx-store
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
@@ -41,7 +40,6 @@ services:
   - type: web
     name: vaultx-admin
     runtime: static
-    plan: free
     rootDir: admin-frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
