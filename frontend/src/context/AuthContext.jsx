@@ -13,7 +13,11 @@ export const AuthProvider = ({ children }) => {
     const storedToken = localStorage.getItem('access_token');
     
     if (storedUser && storedToken) {
-      setUser(JSON.parse(storedUser));
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch {
+        localStorage.removeItem('user');
+      }
     }
     setLoading(false);
   }, []);

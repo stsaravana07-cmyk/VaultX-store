@@ -8,6 +8,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 import { Star, ShoppingCart, Heart, ShieldAlert, Award, FileText, CheckCircle } from 'lucide-react';
+import { DEMO_PRODUCTS } from '../data/demoCatalog';
 
 const ProductDetailPage = () => {
   const { slug } = useParams();
@@ -48,6 +49,10 @@ const ProductDetailPage = () => {
         setRelated(items.filter(p => p.id !== item.id).slice(0, 4));
       } catch (error) {
         console.error('Error fetching product detail:', error);
+        const item = DEMO_PRODUCTS.find((entry) => entry.slug === slug);
+        setProduct(item || null);
+        setMainImage(item?.image_url || '');
+        setRelated(item ? DEMO_PRODUCTS.filter((entry) => entry.category_slug === item.category_slug && entry.id !== item.id).slice(0, 4) : []);
       } finally {
         setLoading(false);
       }

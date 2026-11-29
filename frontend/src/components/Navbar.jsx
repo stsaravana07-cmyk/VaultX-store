@@ -8,6 +8,7 @@ import { ShoppingCart, Heart, LogOut, Shield, Menu, X, Search, ChevronDown, Shop
 import Logo from './Logo';
 
 import api from '../services/api';
+import { DEMO_CATEGORIES } from '../data/demoCatalog';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -33,6 +34,7 @@ const Navbar = () => {
         setHeroes(heroesRes.data);
         setCategories(categoriesRes.data);
       } catch (e) {
+        setCategories(DEMO_CATEGORIES);
         console.error('Failed to fetch navbar data:', e);
       }
     };

@@ -160,7 +160,7 @@ const CartPage = () => {
                   {coupon && (
                     <div className="flex justify-between text-accent-gold">
                       <span>Promo Discount ({coupon}):</span>
-                      <span className="font-mono">-${discountAmount.toFixed(2)}</span>
+                      <span className="font-mono">-₹{discountAmount.toFixed(2)}</span>
                     </div>
                   )}
 

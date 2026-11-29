@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard';
 import { useToast } from '../context/ToastContext';
 import { SlidersHorizontal, ArrowUpDown, RefreshCw, X, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DEMO_CATEGORIES, filterDemoProducts } from '../data/demoCatalog';
 
 const CategoryPage = () => {
   const { slug } = useParams();
@@ -35,6 +36,7 @@ const CategoryPage = () => {
         setCategory(matched || { name: slug.replace('-', ' '), slug: slug });
       } catch (e) {
         console.error('Error fetching categories:', e);
+        setCategory(DEMO_CATEGORIES.find((item) => item.slug === slug) || { name: slug.replace('-', ' '), slug });
       }
     };
     fetchCategoryInfo();
@@ -62,6 +64,9 @@ const CategoryPage = () => {
       setProducts(response.data.results || response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
+      const min = activePricePill === '1000to3000' ? 1000 : activePricePill === 'over3000' ? 3000 : '';
+      const max = activePricePill === 'under1000' ? 1000 : activePricePill === '1000to3000' ? 3000 : '';
+      setProducts(filterDemoProducts({ category: slug, min_price: min, max_price: max, rating: ratingFilter, ordering }));
     } finally {
       setLoading(false);
     }

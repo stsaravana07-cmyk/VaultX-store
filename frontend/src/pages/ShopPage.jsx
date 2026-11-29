@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard';
 import { useToast } from '../context/ToastContext';
 import { Search, Mic, MicOff, SlidersHorizontal, ArrowUpDown, RefreshCw, Star, X, Check, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DEMO_CATEGORIES, filterDemoProducts } from '../data/demoCatalog';
 
 const ShopPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -47,6 +48,7 @@ const ShopPage = () => {
         setCategories(res.data);
       } catch (error) {
         console.error('Error fetching categories:', error);
+        setCategories(DEMO_CATEGORIES);
       }
     };
     fetchCats();
@@ -68,6 +70,7 @@ const ShopPage = () => {
       setProducts(response.data.results || response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
+      setProducts(filterDemoProducts({ search, category: categoryFilter, min_price: minPrice, max_price: maxPrice, rating: ratingFilter, ordering }));
     } finally {
       setLoading(false);
     }

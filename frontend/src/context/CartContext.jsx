@@ -13,7 +13,7 @@ export const CartProvider = ({ children }) => {
 
   // Load cart on auth change
   useEffect(() => {
-    if (user) {
+    if (user && !user.is_demo) {
       fetchDBCart();
     } else {
       const localCart = localStorage.getItem('cart');
@@ -40,7 +40,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const addToCart = async (product, quantity = 1) => {
-    if (user) {
+    if (user && !user.is_demo) {
       try {
         await api.post('orders/cart/', { product: product.id, quantity });
         await fetchDBCart();
@@ -72,7 +72,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
     
-    if (user) {
+    if (user && !user.is_demo) {
       try {
         // API uses patch with product id or nested model id
         // Let's find the item and patch its quantity
@@ -94,7 +94,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const removeFromCart = async (itemId) => {
-    if (user) {
+    if (user && !user.is_demo) {
       try {
         await api.delete(`orders/cart/${itemId}/`);
         await fetchDBCart();
@@ -109,7 +109,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const clearCart = async () => {
-    if (user) {
+    if (user && !user.is_demo) {
       try {
         await api.post('orders/cart/clear/');
         setCartItems([]);

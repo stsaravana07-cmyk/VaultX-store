@@ -14,28 +14,22 @@ class RegisterSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
-        fields = ('email', 'username', 'password', 'phone', 'address', 'city', 'zip_code', 'is_admin')
+        fields = ('email', 'username', 'password', 'phone', 'address', 'city', 'zip_code')
         extra_kwargs = {
             'phone': {'required': False},
             'address': {'required': False},
             'city': {'required': False},
             'zip_code': {'required': False},
-            'is_admin': {'required': False},
         }
         
     def create(self, validated_data):
         password = validated_data.pop('password')
-        is_admin = validated_data.get('is_admin', False)
-        # Check if email contains admin keywords or it's requested, but default is customer
-        # We allow setting is_admin if register payload sends it, or is_customer = True if not.
-        is_customer = not is_admin
-        
         user = User.objects.create_user(
             email=validated_data['email'],
             username=validated_data['username'],
             password=password,
-            is_admin=is_admin,
-            is_customer=is_customer,
+            is_admin=False,
+            is_customer=True,
             phone=validated_data.get('phone', ''),
             address=validated_data.get('address', ''),
             city=validated_data.get('city', ''),

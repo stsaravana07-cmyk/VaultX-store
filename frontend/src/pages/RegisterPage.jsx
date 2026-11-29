@@ -14,7 +14,6 @@ const RegisterPage = () => {
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
-  const [isAdmin, setIsAdmin] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   
   const [loading, setLoading] = useState(false);
@@ -60,7 +59,7 @@ const RegisterPage = () => {
       password,
       phone,
       otp,
-      isAdmin
+      false
     );
     setLoading(false);
 
@@ -96,7 +95,7 @@ const RegisterPage = () => {
               JOIN THE ACADEMY
             </h2>
             <p className="text-xs text-slate-400">
-              Enlist as a new superhero defender or dashboard admin
+              Create your customer account
             </p>
           </div>
 
@@ -235,20 +234,6 @@ const RegisterPage = () => {
                 </div>
               </motion.div>
             )}
-
-            {/* Admin Enlist Option */}
-            <div className="flex items-center gap-2 p-3 bg-space-dark/60 rounded-xl border border-slate-800/80">
-              <input
-                type="checkbox"
-                id="admin-check"
-                checked={isAdmin}
-                onChange={(e) => setIsAdmin(e.target.checked)}
-                className="w-4 h-4 rounded text-secondary focus:ring-secondary/50 bg-space-black border-slate-700"
-              />
-              <label htmlFor="admin-check" className="text-xs font-bold text-slate-300 cursor-pointer">
-                Enlist as Administrator (For Dashboard Management)
-              </label>
-            </div>
 
             {/* Submit Button */}
             <button

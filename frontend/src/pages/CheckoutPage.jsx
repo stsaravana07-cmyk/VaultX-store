@@ -344,7 +344,7 @@ const CheckoutPage = () => {
                 {coupon && (
                   <div className="flex justify-between text-accent-gold">
                     <span>Discount Coupon ({coupon}):</span>
-                    <span className="font-mono">-${discountAmount.toFixed(2)}</span>
+                    <span className="font-mono">-₹{discountAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">

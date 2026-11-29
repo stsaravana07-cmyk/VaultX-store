@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, Zap, Award, Clock, ChevronRight, ChevronLeft, Truck, RotateCcw, Wallet, PhoneCall, Swords } from 'lucide-react';
+import { DEMO_PRODUCTS, DEMO_CATEGORIES } from '../data/demoCatalog';
 
 const HomePage = () => {
   const [products, setProducts] = useState([]);
@@ -19,16 +20,16 @@ const HomePage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const prodRes = await api.get('products/items/');
-        setProducts(prodRes.data.results || prodRes.data);
-        
-        const catRes = await api.get('products/categories/');
-        setCategories(catRes.data);
-
-        const bannerRes = await api.get('products/banners/');
-        setBanners(bannerRes.data.filter(b => b.is_active));
+        const [prodRes, catRes, bannerRes] = await Promise.allSettled([
+          api.get('products/items/'), api.get('products/categories/'), api.get('products/banners/')
+        ]);
+        setProducts(prodRes.status === 'fulfilled' ? (prodRes.value.data.results || prodRes.value.data) : DEMO_PRODUCTS);
+        setCategories(catRes.status === 'fulfilled' ? catRes.value.data : DEMO_CATEGORIES);
+        setBanners(bannerRes.status === 'fulfilled' ? bannerRes.value.data.filter(b => b.is_active) : []);
       } catch (error) {
         console.error('Error fetching home data:', error);
+        setProducts(DEMO_PRODUCTS);
+        setCategories(DEMO_CATEGORIES);
       }
     };
     fetchData();

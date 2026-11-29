@@ -10,7 +10,7 @@ export const WishlistProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) {
+    if (user && !user.is_demo) {
       fetchDBWishlist();
     } else {
       const localWish = localStorage.getItem('wishlist');
@@ -35,7 +35,7 @@ export const WishlistProvider = ({ children }) => {
   };
 
   const toggleWishlist = async (product) => {
-    if (user) {
+    if (user && !user.is_demo) {
       try {
         const response = await api.post('orders/wishlist/', { product: product.id });
         // The response tells us if it was added or removed

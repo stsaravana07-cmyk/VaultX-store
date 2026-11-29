@@ -11,31 +11,49 @@ User = get_user_model()
 
 def seed_data():
     print("Seeding database...")
+
+    seed_admin_email = os.environ.get('SEED_ADMIN_EMAIL')
+    seed_admin_password = os.environ.get('SEED_ADMIN_PASSWORD')
+    seed_customer_email = os.environ.get('SEED_CUSTOMER_EMAIL')
+    seed_customer_password = os.environ.get('SEED_CUSTOMER_PASSWORD')
+    missing_seed_settings = [
+        name for name, value in (
+            ('SEED_ADMIN_EMAIL', seed_admin_email),
+            ('SEED_ADMIN_PASSWORD', seed_admin_password),
+            ('SEED_CUSTOMER_EMAIL', seed_customer_email),
+            ('SEED_CUSTOMER_PASSWORD', seed_customer_password),
+        ) if not value
+    ]
+    if missing_seed_settings:
+        raise RuntimeError(
+            'Set the following environment variables before seeding: '
+            + ', '.join(missing_seed_settings)
+        )
     
     # 1. Create Users
-    if not User.objects.filter(email='admin@gmail.com').exists():
+    if not User.objects.filter(email=seed_admin_email).exists():
         admin = User.objects.create_superuser(
-            email='admin@gmail.com',
+            email=seed_admin_email,
             username='IronAdmin',
-            password='admin123'
+            password=seed_admin_password
         )
-        print("Admin user created: admin@gmail.com / admin123")
+        print("Admin user created.")
     else:
         print("Admin user already exists")
 
-    if not User.objects.filter(email='customer@gmail.com').exists():
+    if not User.objects.filter(email=seed_customer_email).exists():
         customer = User.objects.create_user(
-            email='customer@gmail.com',
+            email=seed_customer_email,
             username='PeterParker',
-            password='customer123',
+            password=seed_customer_password,
             phone='+1 555-0199',
             address='20 Ingram St, Forest Hills',
             city='Queens, NY',
             zip_code='11375'
         )
-        print("Customer user created: customer@gmail.com / customer123")
+        print("Customer user created.")
     else:
-        customer = User.objects.get(email='customer@gmail.com')
+        customer = User.objects.get(email=seed_customer_email)
         print("Customer user already exists")
 
     # 2. Create Categories

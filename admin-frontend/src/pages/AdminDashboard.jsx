@@ -1084,7 +1084,7 @@ const AdminDashboard = () => {
       {/* Category CRUD Modal */}
       {showCategoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto font-sans">
-          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4">
+          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider font-display">
                 {editingCategory ? `Modify Category: ${editingCategory.name}` : 'Create New Category'}
@@ -1181,7 +1181,7 @@ const AdminDashboard = () => {
       {/* Hero Avatar CRUD Modal */}
       {showHeroModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto font-sans">
-          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4">
+          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider font-display">
                 {editingHero ? `Modify Hero: ${editingHero.name}` : 'Add New Hero Avatar'}
@@ -1344,7 +1344,7 @@ const AdminDashboard = () => {
       {/* Product CRUD Modal */}
       {showProductModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto font-sans">
-          <div className="w-full max-w-2xl bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 my-8">
+          <div className="w-full max-w-2xl bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider font-display">
                 {editingProduct ? `Modify Armament: ${editingProduct.name}` : 'Enlist New Armament'}
@@ -1500,7 +1500,7 @@ const AdminDashboard = () => {
       {/* Banner CRUD Modal */}
       {showBannerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto font-sans">
-          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 my-8">
+          <div className="w-full max-w-lg bg-white border border-slate-200 shadow-2xl rounded-2xl p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider font-display">
                 {editingBanner ? `Modify Banner: ${editingBanner.title}` : 'Add New Banner'}
